@@ -30,7 +30,8 @@ import org.keycloak.saml.SignatureAlgorithm;
 import org.keycloak.saml.common.constants.GeneralConstants;
 import org.keycloak.saml.common.exceptions.ConfigurationException;
 import org.keycloak.saml.common.exceptions.ProcessingException;
-import org.keycloak.saml.common.util.Base64;
+//import org.keycloak.saml.common.util.Base64;
+import java.util.Base64;
 import org.keycloak.saml.processing.core.saml.v1.SAML11Constants;
 import org.keycloak.saml.processing.core.saml.v2.common.IDGenerator;
 import org.keycloak.saml.processing.core.saml.v2.util.AssertionUtil;
@@ -264,7 +265,7 @@ public class RequestSecurityTokenResponseBuilder extends WSFedResponseBuilder {
         }
         else if(jwt != null) {
             BinarySecurityTokenType bstt = new BinarySecurityTokenType();
-            bstt.setValue(Base64.encodeBytes(jwt.getBytes()));
+            bstt.setValue(Base64.getEncoder().encodeToString(jwt.getBytes()));
             bstt.setId(IDGenerator.create("ID_"));
             bstt.setValueType("urn:ietf:params:oauth:token-type:jwt");
             bstt.setEncodingType("http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-soap-message-security-1.0#Base64Binary");

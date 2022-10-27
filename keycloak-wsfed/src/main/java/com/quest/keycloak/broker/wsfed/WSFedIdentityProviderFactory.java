@@ -48,4 +48,10 @@ public class WSFedIdentityProviderFactory extends AbstractIdentityProviderFactor
     public String getId() {
         return PROVIDER_ID;
     }
+
+    @Override
+    public IdentityProviderModel createConfig() {
+        // TODO Auto-generated method stub
+        return new WSFedIdentityProviderConfig();
+    }
 }

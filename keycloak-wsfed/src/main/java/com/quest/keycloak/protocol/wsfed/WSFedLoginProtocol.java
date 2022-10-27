@@ -305,28 +305,6 @@ public class WSFedLoginProtocol implements LoginProtocol {
         return Boolean.parseBoolean(client.getAttribute(WSFED_X5T));
     }
 
-    @Override
-    public void backchannelLogout(UserSessionModel userSession, AuthenticatedClientSessionModel clientSession) {
-        logger.debug("backchannelLogout");
-        ClientModel client = clientSession.getClient();
-        String redirectUri = null;
-        if (!client.getRedirectUris().isEmpty()) {
-            redirectUri = client.getRedirectUris().iterator().next();
-        }
-        String logoutUrl = RedirectUtils.verifyRedirectUri(session, redirectUri, client);
-        if (logoutUrl == null) {
-            logger.warn("Can't do backchannel logout. No SingleLogoutService POST Binding registered for client: " + client.getClientId());
-            return;
-        }
-
-        //Basically the same as SAML only we don't need to send an actual LogoutRequest. Just need to send the signoutcleanup1.0 action.
-        HttpClient httpClient = session.getProvider(HttpClientProvider.class).getHttpClient();
-
-        for (int i = 0; logoutUrl!=null && i < 2; i++) { // follow redirects once
-            logoutUrl = redirect(client, httpClient, logoutUrl);
-        }
-    }
-
     private String redirect(ClientModel client, HttpClient httpClient, String logoutUrl) {
         try {
             URIBuilder builder = new URIBuilder(logoutUrl)
@@ -380,22 +358,6 @@ public class WSFedLoginProtocol implements LoginProtocol {
     }
 
     @Override
-    public Response finishLogout(UserSessionModel userSession) {
-        logger.debug("finishLogout");
-        String logoutUrl = userSession.getNote(WSFED_LOGOUT_BINDING_URI);
-        if (logoutUrl == null) {
-            logger.error("Can't finish WS-Fed logout as there is no logout binding set. Has the redirect URI being used been added to the valid redirect URIs in the client?");
-            return ErrorPage.error(session, null, Response.Status.BAD_REQUEST, Messages.FAILED_LOGOUT);
-        }
-
-        return new WSFedResponseBuilder()
-                .setMethod(HttpMethod.GET)
-                .setContext(userSession.getNote(WSFED_CONTEXT))
-                .setDestination(logoutUrl)
-                .buildResponse(null);
-    }
-
-    @Override
     public void close() {
         // Nothing to do
     }
@@ -414,5 +376,53 @@ public class WSFedLoginProtocol implements LoginProtocol {
                 .path("protocol")
                 .path(LOGIN_PROTOCOL)
                 .build().toString();
+    }
+
+    @Override
+    public Response backchannelLogout(UserSessionModel userSession, AuthenticatedClientSessionModel clientSession) {
+        logger.debug("backchannelLogout");
+        ClientModel client = clientSession.getClient();
+        String redirectUri = null;
+        if (!client.getRedirectUris().isEmpty()) {
+            redirectUri = client.getRedirectUris().iterator().next();
+        }
+        String logoutUrl = RedirectUtils.verifyRedirectUri(session, redirectUri, client);
+        if (logoutUrl == null) {
+            logger.warn("Can't do backchannel logout. No SingleLogoutService POST Binding registered for client: " + client.getClientId());
+            return new WSFedResponseBuilder()
+                .setMethod(HttpMethod.GET)
+                .setContext(userSession.getNote(WSFED_CONTEXT))
+                .setDestination("")
+                .buildResponse(null);
+        }
+
+        //Basically the same as SAML only we don't need to send an actual LogoutRequest. Just need to send the signoutcleanup1.0 action.
+        HttpClient httpClient = session.getProvider(HttpClientProvider.class).getHttpClient();
+
+        for (int i = 0; logoutUrl!=null && i < 2; i++) { // follow redirects once
+            logoutUrl = redirect(client, httpClient, logoutUrl);
+        }
+
+         return new WSFedResponseBuilder()
+                .setMethod(HttpMethod.GET)
+                .setContext(userSession.getNote(WSFED_CONTEXT))
+                .setDestination(logoutUrl)
+                .buildResponse(null);
+    }
+
+    @Override
+    public Response finishBrowserLogout(UserSessionModel userSession, AuthenticationSessionModel logoutSession) {
+        logger.debug("finishLogout");
+        String logoutUrl = userSession.getNote(WSFED_LOGOUT_BINDING_URI);
+        if (logoutUrl == null) {
+            logger.error("Can't finish WS-Fed logout as there is no logout binding set. Has the redirect URI being used been added to the valid redirect URIs in the client?");
+            return ErrorPage.error(session, null, Response.Status.BAD_REQUEST, Messages.FAILED_LOGOUT);
+        }
+
+        return new WSFedResponseBuilder()
+                .setMethod(HttpMethod.GET)
+                .setContext(userSession.getNote(WSFED_CONTEXT))
+                .setDestination(logoutUrl)
+                .buildResponse(null);
     }
 }

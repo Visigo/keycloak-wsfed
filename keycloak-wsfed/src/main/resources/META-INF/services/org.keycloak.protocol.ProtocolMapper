@@ -1,8 +1,8 @@
-#com.quest.keycloak.protocol.wsfed.mappers.OIDCAddressMapper
-#com.quest.keycloak.protocol.wsfed.mappers.OIDCFullNameMapper
-#com.quest.keycloak.protocol.wsfed.mappers.OIDCUserPropertyMapper
-com.quest.keycloak.protocol.wsfed.mappers.SAMLRoleListMapper
-com.quest.keycloak.protocol.wsfed.mappers.SAMLUserPropertyAttributeStatementMapper
-com.quest.keycloak.protocol.wsfed.mappers.SAMLUserAttributeStatementMapper
+com.quest.keycloak.protocol.wsfed.mappers.OIDCAddressMapper
+com.quest.keycloak.protocol.wsfed.mappers.OIDCFullNameMapper
+com.quest.keycloak.protocol.wsfed.mappers.OIDCUserPropertyMapper
 com.quest.keycloak.protocol.wsfed.mappers.SAMLGroupMembershipMapper
+com.quest.keycloak.protocol.wsfed.mappers.SAMLRoleListMapper
 com.quest.keycloak.protocol.wsfed.mappers.SAMLScriptBasedMapper
+com.quest.keycloak.protocol.wsfed.mappers.SAMLUserAttributeStatementMapper
+com.quest.keycloak.protocol.wsfed.mappers.SAMLUserPropertyAttributeStatementMapper

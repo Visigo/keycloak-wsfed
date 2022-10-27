@@ -315,11 +315,12 @@ public class WSFedService extends AuthorizationEndpointBase {
         }
 
         String logoutUrl;
-        if (client != null) {
+        //Null Client is checked in method
+        //if (client != null) {
             logoutUrl = RedirectUtils.verifyRedirectUri(session, params.getWsfedReply(), client);
-        } else {
-            logoutUrl = RedirectUtils.verifyRealmRedirectUri(session, params.getWsfedReply());
-        }
+        //} else {
+        //    logoutUrl = RedirectUtils.verifyRealmRedirectUri(session, params.getWsfedReply());
+        //}
 
         AuthenticationManager.AuthResult authResult = authenticateIdentityCookie();
         if (authResult != null) {
@@ -338,7 +339,7 @@ public class WSFedService extends AuthorizationEndpointBase {
             event.session(userSession);
 
             logger.debug("browser Logout");
-            Response response = AuthenticationManager.browserLogout(session, realm, userSession, session.getContext().getUri(), clientConnection, headers, client.getName());
+            Response response = AuthenticationManager.browserLogout(session, realm, userSession, session.getContext().getUri(), clientConnection, headers);
             event.success();
             return response;
         }
@@ -375,7 +376,7 @@ public class WSFedService extends AuthorizationEndpointBase {
         event.session(userSession);
 
         logger.debug("logout response");
-        Response response = AuthenticationManager.browserLogout(session, realm, userSession, session.getContext().getUri(), clientConnection, headers, client.getName());
+        Response response = AuthenticationManager.browserLogout(session, realm, userSession, session.getContext().getUri(), clientConnection, headers);
         event.success();
         return response;
     }
