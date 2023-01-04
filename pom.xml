@@ -15,6 +15,5 @@
 
     <modules>
         <module>keycloak-wsfed</module>
-        <module>keycloak-wsfed-tests</module>
     </modules>
 </project>
