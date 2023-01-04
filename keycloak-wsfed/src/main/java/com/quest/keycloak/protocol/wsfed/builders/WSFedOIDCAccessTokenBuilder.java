@@ -180,7 +180,6 @@ public class WSFedOIDCAccessTokenBuilder {
     private AccessToken transformAccessToken(KeycloakSession session, AccessToken token, UserSessionModel userSession,
                                             AuthenticatedClientSessionModel clientSession) {
         Stream<ProtocolMapperModel> mappings = clientSession.getClient().getProtocolMappersStream();
-        //Set<ProtocolMapperModel> mappings = clientSession.getClient().getProtocolMappers();
         KeycloakSessionFactory sessionFactory = session.getKeycloakSessionFactory();
         for (ProtocolMapperModel mapping : mappings.collect(Collectors.toSet())) {
 

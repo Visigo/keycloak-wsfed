@@ -40,7 +40,8 @@ import org.keycloak.saml.common.exceptions.ConfigurationException;
 import java.net.URI;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Set;
+import java.util.stream.Stream;
+import java.util.stream.Collectors;
 import java.util.function.Function;
 
 /**
@@ -115,8 +116,8 @@ public class WsFedSAML11AssertionTypeBuilder extends WsFedSAMLAssertionTypeAbstr
         List<SamlProtocol.ProtocolMapperProcessor<WSFedSAMLAttributeStatementMapper>> attributeStatementMappers = new LinkedList<>();
         SamlProtocol.ProtocolMapperProcessor<WSFedSAMLRoleListMapper> roleListMapper = null;
 
-        Set<ProtocolMapperModel> mappings = clientSession.getClient().getProtocolMappers();
-        for (ProtocolMapperModel mapping : mappings) {
+        Stream<ProtocolMapperModel> mappings = clientSession.getClient().getProtocolMappersStream();
+        for (ProtocolMapperModel mapping : mappings.collect(Collectors.toSet())) {
 
             ProtocolMapper mapper = (ProtocolMapper)session.getKeycloakSessionFactory().getProviderFactory(ProtocolMapper.class, mapping.getProtocolMapper());
             if (mapper == null) continue;
