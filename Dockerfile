@@ -12,7 +12,7 @@ WORKDIR /usr/src/cloudtrust-parent-master
 RUN mvn -DskipTests clean install
 
 # Build wsfed
-COPY keycloak-wsfed /usr/src/
+COPY . /usr/src/
 WORKDIR /usr/src/keycloak-wsfed
 RUN mvn clean install
 
