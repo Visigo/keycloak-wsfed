@@ -1,6 +1,9 @@
 # Using Maven 3.6 because non-HTTPS links (versions prior to 3.8.1 allowed users to connect to custom repositories using HTTP)
 FROM maven:3.6-openjdk-11 as build
 
+# Use UTU Nexus
+COPY settings-nexus.xml /root/.m2/settings.xml
+
 # Build cloudtrust-parent release
 WORKDIR /usr/src/
 ADD https://github.com/cloudtrust/cloudtrust-parent/archive/refs/heads/master.zip /usr/src/
