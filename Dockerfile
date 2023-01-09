@@ -2,7 +2,7 @@
 FROM maven:3.6-openjdk-11 as build
 
 # Use UTU Nexus
-COPY settings-nexus.xml /root/.m2/settings.xml
+# COPY settings-nexus.xml /root/.m2/settings.xml
 
 # Build cloudtrust-parent release
 WORKDIR /usr/src/
