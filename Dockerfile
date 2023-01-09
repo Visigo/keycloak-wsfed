@@ -9,7 +9,7 @@ WORKDIR /usr/src/
 ADD https://github.com/cloudtrust/cloudtrust-parent/archive/refs/heads/master.zip /usr/src/
 RUN unzip /usr/src/master.zip
 WORKDIR /usr/src/cloudtrust-parent-master
-RUN mvn clean install
+RUN mvn -DskipTests clean install
 
 # Build wsfed
 COPY keycloak-wsfed /usr/src/
