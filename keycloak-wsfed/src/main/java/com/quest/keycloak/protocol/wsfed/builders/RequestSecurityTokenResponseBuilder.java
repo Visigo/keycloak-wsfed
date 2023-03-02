@@ -21,7 +21,7 @@ import com.quest.keycloak.common.wsfed.writers.WSTrustResponseWriter;
 import com.quest.keycloak.protocol.wsfed.sig.SAML11Signature;
 import com.quest.keycloak.protocol.wsfed.sig.SAML2SignatureProxy;
 import com.quest.keycloak.protocol.wsfed.sig.SAMLAbstractSignature;
-import org.apache.commons.lang.StringEscapeUtils;
+import org.apache.commons.text.StringEscapeUtils;
 import org.apache.xml.security.keys.KeyInfo;
 import org.keycloak.dom.saml.v1.assertion.SAML11AssertionType;
 import org.keycloak.dom.saml.v2.assertion.AssertionType;
@@ -64,6 +64,10 @@ import java.nio.charset.Charset;
 import java.security.KeyPair;
 import java.security.PublicKey;
 import java.security.cert.X509Certificate;
+import javax.xml.namespace.QName;
+
+import org.keycloak.saml.common.constants.JBossSAMLConstants;
+import static org.keycloak.saml.common.constants.JBossSAMLURIConstants.ASSERTION_NSURI;
 
 /**
  * This class is responsible for building the
@@ -232,7 +236,7 @@ public class RequestSecurityTokenResponseBuilder extends WSFedResponseBuilder {
     public RequestSecurityTokenResponse build() throws ConfigurationException, ProcessingException {
         RequestSecurityTokenResponse response = new RequestSecurityTokenResponse();
 
-        response.setContext(StringEscapeUtils.escapeXml(context));
+        response.setContext(StringEscapeUtils.escapeXml11(context));
 
         XMLGregorianCalendar issueInstance = XMLTimeUtil.getIssueInstant();
         response.setLifetime(new Lifetime(issueInstance.toGregorianCalendar(), XMLTimeUtil.add(issueInstance, tokenExpiration * 1000L).toGregorianCalendar()));
@@ -356,12 +360,24 @@ public class RequestSecurityTokenResponseBuilder extends WSFedResponseBuilder {
      * @throws ProcessingException
      */
     public Document encryptDocument(Document samlDocument) throws ProcessingException {
+        Node assertionElement = samlDocument.getDocumentElement()
+                    .getElementsByTagNameNS(ASSERTION_NSURI.get(), JBossSAMLConstants.ASSERTION.get()).item(0);
+        if (assertionElement == null) {
+                throw new IllegalStateException("Unable to find assertion in saml response document");
+        }
+
+        String samlNSPrefix = assertionElement.getPrefix();
+        String username;
+
         try {
+            QName encryptedIdElementQName = new QName(ASSERTION_NSURI.get(), JBossSAMLConstants.ENCRYPTED_ID.get(), samlNSPrefix);
+            QName nameIdQName = new QName(ASSERTION_NSURI.get(), JBossSAMLConstants.NAMEID.get(), samlNSPrefix);
+
             byte[] secret = RandomSecret.createRandomSecret(encryptionKeySize / 8);
             SecretKey secretKey = new SecretKeySpec(secret, encryptionAlgorithm);
             // encrypt the Assertion element and replace it with a EncryptedAssertion element.
-            XMLEncryptionUtil.encryptElement(samlDocument, samlDocument.getDocumentElement(),encryptionPublicKey,
-                    secretKey, encryptionKeySize);
+            XMLEncryptionUtil.encryptElement(nameIdQName, samlDocument, encryptionPublicKey, secretKey, encryptionKeySize, encryptedIdElementQName, true);
+
             //add keyinfo to the generated EncryptedKey within the encrypted assertion
             KeyInfo keyInfo=new KeyInfo(samlDocument);
             keyInfo.add(encryptionPublicKey);
