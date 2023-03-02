@@ -28,6 +28,7 @@ import org.keycloak.models.AuthenticatedClientSessionModel;
 import org.keycloak.models.ClientModel;
 import org.keycloak.models.RealmModel;
 import org.keycloak.models.UserSessionModel;
+import org.keycloak.models.KeycloakSession;
 import org.keycloak.protocol.AuthorizationEndpointBase;
 import org.keycloak.protocol.LoginProtocol;
 import org.keycloak.protocol.oidc.OIDCLoginProtocol;
@@ -70,8 +71,8 @@ public class WSFedService extends AuthorizationEndpointBase {
      * @param realm The keycloak realm that represents this WSFedService (client service)
      * @param event
      */
-    public WSFedService(RealmModel realm, EventBuilder event) {
-        super(realm, event);
+    public WSFedService(KeycloakSession session, EventBuilder event) {
+        super(session, event);
     }
 
     /**
@@ -226,7 +227,7 @@ public class WSFedService extends AuthorizationEndpointBase {
     public Response handleWsFedRequest(boolean redirectToAuthentication) {
         MultivaluedMap<String, String> requestParams = null;
         if (httpRequest.getHttpMethod().equals(HttpMethod.POST)) {
-            requestParams = httpRequest.getFormParameters();
+            requestParams = httpRequest.getDecodedFormParameters();
         } else {
             requestParams = session.getContext().getUri().getQueryParameters(true);
         }

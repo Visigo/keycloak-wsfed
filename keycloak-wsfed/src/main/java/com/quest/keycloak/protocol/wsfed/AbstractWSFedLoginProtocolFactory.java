@@ -23,6 +23,7 @@ import org.keycloak.events.EventBuilder;
 import org.keycloak.models.ClientModel;
 import org.keycloak.models.ProtocolMapperModel;
 import org.keycloak.models.RealmModel;
+import org.keycloak.models.KeycloakSession;
 import org.keycloak.protocol.AbstractLoginProtocolFactory;
 import org.keycloak.protocol.oidc.mappers.AddressMapper;
 import org.keycloak.protocol.saml.mappers.AttributeStatementHelper;
@@ -68,8 +69,8 @@ public abstract class AbstractWSFedLoginProtocolFactory extends AbstractLoginPro
     }
 
     @Override
-    public Object createProtocolEndpoint(RealmModel realm, EventBuilder event) {
-        return new WSFedService(realm, event);
+    public Object createProtocolEndpoint(KeycloakSession session, EventBuilder event) {
+        return new WSFedService(session, event);
     }
 
     @Override
