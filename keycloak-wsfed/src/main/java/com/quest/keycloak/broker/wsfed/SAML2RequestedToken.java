@@ -44,6 +44,7 @@ import org.keycloak.saml.processing.core.saml.v2.constants.X500SAMLProfileConsta
 import org.keycloak.saml.processing.core.saml.v2.util.AssertionUtil;
 import org.keycloak.saml.processing.core.util.JAXPValidationUtil;
 import org.keycloak.saml.processing.core.util.XMLEncryptionUtil;
+import org.keycloak.protocol.saml.SAMLDecryptionKeysLocator;
 import org.keycloak.services.ErrorPage;
 import org.keycloak.services.messages.Messages;
 import org.w3c.dom.Document;
@@ -219,8 +220,8 @@ public class SAML2RequestedToken implements RequestedToken {
             Object assertion = parser.parse(bis);
 
             if (assertion instanceof EncryptedAssertionType) {
-                PrivateKey privateKey = (PrivateKey)session.keys().getActiveKey(realm, KeyUse.SIG, Algorithm.RS256).getPrivateKey();
-                assertionType = decryptAssertion((EncryptedAssertionType) assertion, privateKey);
+                // PrivateKey privateKey = (PrivateKey)session.keys().getActiveKey(realm, KeyUse.SIG, Algorithm.RS256).getPrivateKey();
+                assertionType = decryptAssertion((EncryptedAssertionType) assertion, new SAMLDecryptionKeysLocator(session, realm, Algorithm.RS256));
             } else {
                 assertionType = (AssertionType) assertion;
             }
@@ -229,7 +230,7 @@ public class SAML2RequestedToken implements RequestedToken {
         }
     }
 
-    protected AssertionType decryptAssertion(EncryptedAssertionType encryptedAssertion, PrivateKey privateKey) throws ParsingException, ProcessingException, ConfigurationException {
+    protected AssertionType decryptAssertion(EncryptedAssertionType encryptedAssertion, XMLEncryptionUtil.DecryptionKeyLocator decryptionKeyLocator) throws ParsingException, ProcessingException, ConfigurationException {
         SAML2Response saml2Response = new SAML2Response();
         Document doc = saml2Response.convert(encryptedAssertion);
         Element enc = DocumentUtil.getElement(doc, new QName(JBossSAMLConstants.ENCRYPTED_ASSERTION.get()));
@@ -242,7 +243,7 @@ public class SAML2RequestedToken implements RequestedToken {
         Node importedNode = newDoc.importNode(enc, true);
         newDoc.appendChild(importedNode);
 
-        Element decryptedDocumentElement = XMLEncryptionUtil.decryptElementInDocument(newDoc, privateKey);
+        Element decryptedDocumentElement = XMLEncryptionUtil.decryptElementInDocument(newDoc, decryptionKeyLocator);
         SAMLParser parser = SAMLParser.getInstance();
 
         JAXPValidationUtil.checkSchemaValidation(decryptedDocumentElement);
