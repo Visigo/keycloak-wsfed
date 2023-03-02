@@ -63,6 +63,7 @@ import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
 import java.security.PublicKey;
 import java.security.cert.X509Certificate;
+import java.util.stream.Stream;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -172,17 +173,17 @@ public class WSFedEndpoint {
             return ErrorPage.error(session, null, Response.Status.BAD_REQUEST, Messages.IDENTITY_PROVIDER_UNEXPECTED_ERROR);
         }
 
-        List<UserSessionModel> userSessions = session.sessions().getUserSessionByBrokerUserId(realm, result.getSession().getBrokerUserId());
-        for (UserSessionModel userSession : userSessions) {
-            if (userSession.getState() == UserSessionModel.State.LOGGING_OUT || userSession.getState() == UserSessionModel.State.LOGGED_OUT) {
-                continue;
+        Stream<UserSessionModel> userSessions = session.sessions().getUserSessionByBrokerUserIdStream(realm, result.getSession().getBrokerUserId());
+        // for (UserSessionModel userSession : userSessions) {
+        userSessions.forEach(userSession -> {
+            if (!(userSession.getState() == UserSessionModel.State.LOGGING_OUT || userSession.getState() == UserSessionModel.State.LOGGED_OUT)) {
+                try {
+                    AuthenticationManager.backchannelLogout(session, realm, userSession, uriInfo, clientConnection, headers, false);
+                } catch (Exception e) {
+                    logger.warn("failed to do backchannel logout for userSession", e);
+                }
             }
-            try {
-                AuthenticationManager.backchannelLogout(session, realm, userSession, uriInfo, clientConnection, headers, false);
-            } catch (Exception e) {
-                logger.warn("failed to do backchannel logout for userSession", e);
-            }
-        }
+        });
 
         // Send signout to IDP
         WSFedResponseBuilder builder = new WSFedResponseBuilder();
