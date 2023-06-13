@@ -200,8 +200,9 @@ public class WSFedLoginProtocol implements LoginProtocol {
         ClientModel client = clientSession.getClient();
         String context = clientSession.getNote(WSFedConstants.WSFED_CONTEXT);
         userSession.setNote(WSFedConstants.WSFED_REALM, client.getClientId());
-        int tokenExpiration = userSession.isRememberMe() && realm.getSsoSessionMaxLifespanRememberMe() > 0 ?
-                realm.getSsoSessionMaxLifespanRememberMe() : realm.getSsoSessionMaxLifespan();
+        int tokenExpiration = userSession.isRememberMe() && realm.getSsoSessionMaxLifespanRememberMe() > 0
+                ? realm.getSsoSessionMaxLifespanRememberMe()
+                : realm.getSsoSessionMaxLifespan();
         try {
             KeyWrapper activeKey = session.keys().getActiveKey(realm, KeyUse.SIG, Algorithm.RS256);
 

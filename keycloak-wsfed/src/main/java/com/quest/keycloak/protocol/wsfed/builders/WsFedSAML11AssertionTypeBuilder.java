@@ -105,9 +105,13 @@ public class WsFedSAML11AssertionTypeBuilder extends WsFedSAMLAssertionTypeAbstr
         clientSession.setNote(WSFED_NAME_ID, nameId);
         clientSession.setNote(WSFED_NAME_ID_FORMAT, nameIdFormat);
 
+        int assertionExpiration = userSession.isRememberMe() && realm.getSsoSessionMaxLifespanRememberMe() > 0
+                ? realm.getSsoSessionMaxLifespanRememberMe()
+                : realm.getSsoSessionMaxLifespan();
+
         SAML11AssertionTypeBuilder builder = new SAML11AssertionTypeBuilder();
         builder.issuer(responseIssuer)
-                .assertionExpiration(realm.getAccessTokenLifespanForImplicitFlow())
+                .assertionExpiration(assertionExpiration)
                 .nameIdentifier(nameIdFormat, nameId)
                 .requestIssuer(clientSession.getClient().getClientId());
 
