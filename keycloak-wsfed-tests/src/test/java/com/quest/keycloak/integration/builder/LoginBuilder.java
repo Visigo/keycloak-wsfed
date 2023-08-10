@@ -19,8 +19,8 @@ import org.jsoup.nodes.Element;
 import org.keycloak.representations.idm.UserRepresentation;
 import org.keycloak.testsuite.admin.Users;
 
-import javax.ws.rs.core.Response;
-import javax.ws.rs.core.UriBuilder;
+import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.UriBuilder;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedList;

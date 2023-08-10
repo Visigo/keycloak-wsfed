@@ -26,7 +26,7 @@ import org.keycloak.common.util.Base64Url;
 import org.w3c.dom.Document;
 import org.w3c.dom.Node;
 
-import javax.ws.rs.core.Response;
+import jakarta.ws.rs.core.Response;
 import javax.xml.XMLConstants;
 import javax.xml.namespace.NamespaceContext;
 import javax.xml.transform.OutputKeys;

@@ -41,8 +41,8 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.Node;
 
-import javax.ws.rs.HttpMethod;
-import javax.ws.rs.core.Response;
+import jakarta.ws.rs.HttpMethod;
+import jakarta.ws.rs.core.Response;
 
 import static com.quest.keycloak.common.wsfed.TestHelpers.*;
 import static org.hamcrest.CoreMatchers.equalTo;

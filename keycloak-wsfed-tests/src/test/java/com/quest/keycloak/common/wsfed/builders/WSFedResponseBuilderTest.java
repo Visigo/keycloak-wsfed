@@ -20,7 +20,7 @@ import com.quest.keycloak.common.wsfed.WSFedConstants;
 import org.junit.Test;
 import org.w3c.dom.Document;
 
-import javax.ws.rs.core.Response;
+import jakarta.ws.rs.core.Response;
 
 import static org.junit.Assert.*;
 import static com.quest.keycloak.common.wsfed.TestHelpers.*;

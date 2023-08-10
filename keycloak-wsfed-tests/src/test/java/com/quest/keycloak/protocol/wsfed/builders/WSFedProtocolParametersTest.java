@@ -20,7 +20,7 @@ import com.quest.keycloak.common.wsfed.WSFedConstants;
 import org.jboss.resteasy.specimpl.MultivaluedMapImpl;
 import org.junit.Test;
 
-import javax.ws.rs.core.MultivaluedMap;
+import jakarta.ws.rs.core.MultivaluedMap;
 
 import static org.junit.Assert.*;
 

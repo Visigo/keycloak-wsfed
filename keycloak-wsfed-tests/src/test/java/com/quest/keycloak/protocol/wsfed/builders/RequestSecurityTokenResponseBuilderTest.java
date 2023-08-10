@@ -35,7 +35,7 @@ import org.picketlink.identity.federation.ws.wss.secext.BinarySecurityTokenType;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
-import javax.ws.rs.core.Response;
+import jakarta.ws.rs.core.Response;
 import java.net.URI;
 import java.security.KeyPair;
 

@@ -20,7 +20,7 @@ import com.quest.keycloak.common.wsfed.WSFedConstants;
 
 import java.util.function.Consumer;
 
-import javax.ws.rs.core.MultivaluedMap;
+import jakarta.ws.rs.core.MultivaluedMap;
 
 /**
  * WS-Fed parameter class.

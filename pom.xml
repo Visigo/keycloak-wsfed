@@ -6,7 +6,7 @@
     <parent>
         <groupId>io.cloudtrust</groupId>
         <artifactId>kc-cloudtrust-module</artifactId>
-        <version>21.0.1</version>
+        <version>22.0.1</version>
     </parent>
 
     <artifactId>keycloak-wsfed-parent</artifactId>
