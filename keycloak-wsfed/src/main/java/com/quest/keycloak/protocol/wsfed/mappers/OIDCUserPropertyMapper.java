@@ -77,7 +77,7 @@ public class OIDCUserPropertyMapper extends AbstractWsfedProtocolMapper implemen
                                                         boolean consentRequired, String consentText,
                                                         boolean accessToken, boolean idToken) {
         ProtocolMapperModel mapper =  UserPropertyMapper.createClaimMapper(name, userAttribute, tokenClaimName,
-                claimType, accessToken, idToken);
+                claimType, accessToken, idToken, true);
 
         mapper.setProtocolMapper(PROVIDER_ID);
         mapper.setProtocol(WSFedLoginProtocol.LOGIN_PROTOCOL);

@@ -74,7 +74,7 @@ public class OIDCFullNameMapper extends AbstractWsfedProtocolMapper implements W
                                              boolean consentRequired,
                                              boolean accessToken, boolean idToken) {
 
-        ProtocolMapperModel mapper = FullNameMapper.create(name, accessToken, idToken, consentRequired);
+        ProtocolMapperModel mapper = FullNameMapper.create(name, accessToken, idToken, consentRequired, true);
         mapper.setProtocolMapper(PROVIDER_ID);
         mapper.setProtocol(WSFedLoginProtocol.LOGIN_PROTOCOL);
         return mapper;
