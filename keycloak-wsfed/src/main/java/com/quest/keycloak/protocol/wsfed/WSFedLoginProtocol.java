@@ -36,10 +36,12 @@ import org.keycloak.dom.saml.v1.assertion.SAML11AssertionType;
 import org.keycloak.dom.saml.v2.assertion.AssertionType;
 import org.keycloak.events.EventBuilder;
 import org.keycloak.models.*;
+import org.keycloak.protocol.ClientData;
 import org.keycloak.protocol.LoginProtocol;
 import org.keycloak.protocol.oidc.utils.RedirectUtils;
 import org.keycloak.protocol.saml.SamlProtocolUtils;
 import org.keycloak.saml.common.exceptions.ConfigurationException;
+import org.keycloak.saml.common.constants.GeneralConstants;
 import org.keycloak.services.ErrorPage;
 import org.keycloak.services.messages.Messages;
 import org.keycloak.sessions.AuthenticationSessionModel;
@@ -178,6 +180,17 @@ public class WSFedLoginProtocol implements LoginProtocol {
         }
 
         return ErrorPage.error(session, authSession, Response.Status.BAD_REQUEST, Messages.FAILED_TO_PROCESS_RESPONSE);
+    }
+
+    @Override
+    public Response sendError(ClientModel client, ClientData clientData, Error error) {
+	logger.tracef("Calling sendError with clientData when authenticating with client '%s' in realm '%s'. Error: %s", client.getClientId(), realm.getName(), error);
+        //Replaced cancelLogin
+        if (error == Error.CANCELLED_BY_USER) {
+            return ErrorPage.error(session, null, Response.Status.BAD_REQUEST, WSFedConstants.WSFED_ERROR_NOTSIGNEDIN);
+        }
+
+        return ErrorPage.error(session, null, Response.Status.BAD_REQUEST, Messages.FAILED_TO_PROCESS_RESPONSE);
     }
 
     /**
@@ -358,6 +371,17 @@ public class WSFedLoginProtocol implements LoginProtocol {
                 .setDestination(logoutUrl);
 
         return builder.buildResponse(null);
+    }
+
+    @Override
+    public ClientData getClientData(AuthenticationSessionModel authSession) {
+        return new ClientData(authSession.getRedirectUri(),
+                null,
+                "response_mode",
+                authSession.getClientNote(GeneralConstants.RELAY_STATE));
+
+//	LoginProtocol protocol = this.session.getProvider(WSFedLoginProtocol.class, authSession.getProtocol);
+//	return protocol.getClientData(authSession);
     }
 
     @Override

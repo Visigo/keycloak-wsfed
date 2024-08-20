@@ -236,7 +236,7 @@ public class WSFedEndpoint {
 
     protected Response handleLoginResponse(String wsfedResponse, RequestedToken token, String context) {
         try {
-            BrokeredIdentityContext identity = new BrokeredIdentityContext(token.getId());
+            BrokeredIdentityContext identity = new BrokeredIdentityContext(token.getId(), config);
             if (context != null) {
                 Response resp = apply(identity, context);
                 if (resp!=null) {
@@ -264,7 +264,6 @@ public class WSFedEndpoint {
 
             String brokerUserId = config.getAlias() + "." + token.getId();
             identity.setBrokerUserId(brokerUserId);
-            identity.setIdpConfig(config);
             identity.setIdp(provider);
             if (token.getSessionIndex() != null) {
                 identity.setBrokerSessionId(identity.getBrokerUserId() + "." + token.getSessionIndex());
