@@ -1,4 +1,5 @@
-FROM registry.gitlab-ext.utu.fi/iam/keycloak/cloudtrust-parent:latest as build
+#FROM registry.gitlab-ext.utu.fi/iam/keycloak/cloudtrust-parent:latest as build
+FROM cloudtrust-parent
 
 # Build wsfed
 COPY settings.xml /usr/share/maven/conf/settings.xml
