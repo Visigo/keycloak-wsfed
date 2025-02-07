@@ -173,13 +173,14 @@ public class WSFedLoginProtocol implements LoginProtocol {
      * @return The Response containing the error page
      */
     @Override
-    public Response sendError(AuthenticationSessionModel authSession, Error error) {
+    public Response sendError(AuthenticationSessionModel authSession, Error error, String errorMessage) {
+	ClientModel client = authSession.getClient();
         //Replaced cancelLogin
         if (error == Error.CANCELLED_BY_USER) {
-            return ErrorPage.error(session, authSession, Response.Status.BAD_REQUEST, WSFedConstants.WSFED_ERROR_NOTSIGNEDIN);
+            return ErrorPage.error(session, authSession, Response.Status.BAD_REQUEST, WSFedConstants.WSFED_ERROR_NOTSIGNEDIN, errorMessage != null ? errorMessage : error.name());
         }
 
-        return ErrorPage.error(session, authSession, Response.Status.BAD_REQUEST, Messages.FAILED_TO_PROCESS_RESPONSE);
+        return ErrorPage.error(session, authSession, Response.Status.BAD_REQUEST, Messages.FAILED_TO_PROCESS_RESPONSE, errorMessage != null ? errorMessage : error.name());
     }
 
     @Override
