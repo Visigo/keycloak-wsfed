@@ -231,7 +231,7 @@ public class WSFedLoginProtocol implements LoginProtocol {
                     .setSigningKeyPairId(activeKey.getKid());
 
             if ("true".equals(client.getAttribute("saml.encrypt"))) {
-                ctx.getBuilder().encrypt(SamlProtocolUtils.getEncryptionKey(client));
+                ctx.getBuilder().encrypt(SamlProtocolUtils.getEncryptionKey(this.session, client));
             }
 
             if (useJwt(client)) {
