@@ -25,6 +25,9 @@ import org.keycloak.provider.ProviderConfigProperty;
 import org.keycloak.representations.AccessToken;
 import org.keycloak.services.util.DefaultClientSessionContext;
 
+import com.quest.keycloak.protocol.wsfed.WSFedLoginProtocol;
+import org.keycloak.models.ProtocolMapperModel;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -67,5 +70,16 @@ public class OIDCAddressMapper extends AbstractWsfedProtocolMapper implements WS
                                             UserSessionModel userSession, AuthenticatedClientSessionModel clientSession) {
         AddressMapper mapper = new AddressMapper();
         return mapper.transformAccessToken(token, mappingModel, session, userSession, DefaultClientSessionContext.fromClientSessionScopeParameter(clientSession, session));
+    }
+
+    /**
+     * Creates an address mapper for WS-Fed protocol.
+     * This ensures the mapper has the correct protocol and protocolMapper ID.
+     */
+    public static ProtocolMapperModel createAddressMapper() {
+        ProtocolMapperModel mapper = AddressMapper.createAddressMapper();
+        mapper.setProtocolMapper(PROVIDER_ID);
+        mapper.setProtocol(WSFedLoginProtocol.LOGIN_PROTOCOL);
+        return mapper;
     }
 }

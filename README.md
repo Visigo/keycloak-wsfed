@@ -139,6 +139,45 @@ The last set of options concern the URIs of the client. The values **Root URL**,
 URL** are the same as those described in the
 [Keycloak documentation for SAML clients](https://www.keycloak.org/docs/latest/server_admin/index.html#saml-clients).
 
+##### WS-Fed Admin Page
+
+The WS-Fed module includes a dedicated admin page for configuring WS-Fed specific client settings. This provides a
+convenient alternative to navigating through the standard Keycloak admin console.
+
+**Accessing the Admin Page**
+
+The admin page is available at:
+
+```
+http[s]://<hostname>:<port>/realms/<realm>/protocol/wsfed/admin
+```
+
+For example, if Keycloak is running on localhost:8080 with a realm named "TestRealm":
+
+```
+http://localhost:8080/realms/TestRealm/protocol/wsfed/admin
+```
+
+**Available Settings**
+
+The admin page allows you to configure the following WS-Fed specific settings for any WS-Fed client in the realm:
+
+| Setting | Description |
+|---------|-------------|
+| **SAML Assertion Token Format** | Choose between `SAML 2.0` (default) or `SAML 1.1`. SharePoint 2010/2013/2016/2019 requires SAML 1.1. |
+| **Enable JWT Support** | Issue JWT tokens instead of SAML tokens. |
+| **Include X5T Thumbprint** | Include X.509 certificate thumbprint in tokens. |
+| **Encrypt Assertions** | Encrypt SAML assertions using the client's public key (requires client certificate configuration). |
+
+**Usage**
+
+1. Navigate to the admin page URL for your realm
+2. Select a WS-Fed client from the dropdown
+3. Modify the desired settings
+4. Click "Save Settings"
+
+Changes take effect immediately and are persisted to the client's attributes in Keycloak.
+
 ##### SAML Keys tab
 
 This tab is only available if the **Encrypt Assertions** setting was enabled in the Settings tab. As with the SAML

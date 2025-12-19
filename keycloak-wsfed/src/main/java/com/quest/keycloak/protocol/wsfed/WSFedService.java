@@ -18,6 +18,7 @@ package com.quest.keycloak.protocol.wsfed;
 
 import com.quest.keycloak.common.wsfed.WSFedConstants;
 import com.quest.keycloak.common.wsfed.builders.WSFedResponseBuilder;
+import com.quest.keycloak.protocol.wsfed.admin.WSFedAdminResource;
 import com.quest.keycloak.protocol.wsfed.builders.WSFedProtocolParameters;
 import com.quest.keycloak.protocol.wsfed.installation.WSFedIDPDescriptorClientInstallation;
 import org.jboss.logging.Logger;
@@ -115,6 +116,17 @@ public class WSFedService extends AuthorizationEndpointBase {
     @Produces(MediaType.APPLICATION_XML)
     public String getDescriptor() throws IOException {
         return WSFedIDPDescriptorClientInstallation.getIDPDescriptorForClient(session, realm, session.getContext().getUri().getBaseUri());
+    }
+
+    /**
+     * Returns the WS-Fed admin resource for configuring WS-Federation client settings.
+     * Access URL: /realms/{realm}/protocol/wsfed/admin
+     *
+     * @return the WSFedAdminResource sub-resource
+     */
+    @Path("admin")
+    public WSFedAdminResource getAdminResource() {
+        return new WSFedAdminResource(session, realm);
     }
 
     /**

@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WS-Federation Client Settings</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background: #f5f5f5;
+            color: #333;
+        }
+        h1 {
+            color: #0066cc;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #444;
+        }
+        .hint {
+            font-size: 12px;
+            color: #888;
+            margin-top: 4px;
+        }
+        select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        select:focus {
+            outline: none;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 2px rgba(0,102,204,0.2);
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+        }
+        button {
+            padding: 12px 24px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #0052a3;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .button-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .status {
+            padding: 12px;
+            border-radius: 4px;
+            margin-top: 15px;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .divider {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 25px 0;
+        }
+        .section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+        .client-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .client-info p {
+            margin: 5px 0;
+            font-size: 14px;
+        }
+        .client-info strong {
+            color: #333;
+        }
+        .hidden {
+            display: none;
+        }
+        .loading {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #fff;
+            border-radius: 50%;
+            border-top-color: transparent;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        .realm-badge {
+            display: inline-block;
+            background: #e9ecef;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #495057;
+            margin-bottom: 20px;
+        }
+        .setup-card {
+            background: #f0f7ff;
+            border: 1px solid #cce0ff;
+        }
+        .setup-card .section-title {
+            color: #0066cc;
+        }
+        .url-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .url-row label {
+            min-width: 120px;
+            margin: 0;
+            font-weight: 600;
+        }
+        .url-row a, .url-row span {
+            color: #333;
+            word-break: break-all;
+            font-size: 13px;
+            font-family: monospace;
+        }
+        .url-row a {
+            color: #0066cc;
+            text-decoration: none;
+        }
+        .url-row a:hover {
+            text-decoration: underline;
+        }
+        .cert-textarea {
+            width: 100%;
+            height: 120px;
+            font-family: monospace;
+            font-size: 12px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            resize: vertical;
+            background: white;
+        }
+        .cert-textarea:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+        .button-secondary {
+            background: #6c757d;
+        }
+        .button-secondary:hover {
+            background: #5a6268;
+        }
+        .button-small {
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+        .copy-success {
+            color: #28a745;
+            font-size: 13px;
+            margin-left: 10px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .copy-success.show {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <h1>WS-Federation Client Settings</h1>
+    <p class="subtitle">Configure WS-Fed protocol settings for Keycloak clients</p>
+
+    <!-- Loading indicator -->
+    <div id="loading" class="card">
+        <p>Loading...</p>
+    </div>
+
+    <!-- Setup Information (realm-level, shown before client selection) -->
+    <div id="setup-info" class="card setup-card hidden">
+        <div class="section-title">Setup Information (for SharePoint/ADFS)</div>
+
+        <div class="url-row">
+            <label>Metadata URL:</label>
+            <a id="metadataUrl" href="#" target="_blank"></a>
+        </div>
+
+        <div class="url-row">
+            <label>Sign-in URL:</label>
+            <span id="stsEndpoint"></span>
+        </div>
+
+        <div class="url-row">
+            <label>Entity ID:</label>
+            <span id="entityId"></span>
+        </div>
+
+        <div class="form-group" style="margin-top: 15px;">
+            <label>X509 Certificate (for certif.cer file):</label>
+            <textarea id="x509Certificate" class="cert-textarea" readonly></textarea>
+            <p class="hint">Copy this certificate content to a file named certif.cer for SharePoint configuration</p>
+        </div>
+
+        <div class="button-row">
+            <button class="button-small" onclick="copyCertificate()">Copy Certificate</button>
+            <button class="button-small button-secondary" onclick="downloadCertificate()">Download certif.cer</button>
+            <span id="copySuccess" class="copy-success">Copied!</span>
+        </div>
+    </div>
+
+    <!-- Main content -->
+    <div id="main-content" class="card hidden">
+        <div class="realm-badge" id="realmBadge">Realm: Loading...</div>
+
+        <div class="form-group">
+            <label for="clientSelect">WS-Fed Client</label>
+            <select id="clientSelect" onchange="loadClientSettings()">
+                <option value="">Select a client...</option>
+            </select>
+        </div>
+
+        <div id="client-settings" class="hidden">
+            <div class="client-info" id="clientInfo"></div>
+
+            <hr class="divider">
+            <div class="section-title">Token Settings</div>
+
+            <div class="form-group">
+                <label for="samlTokenFormat">SAML Assertion Token Format</label>
+                <select id="samlTokenFormat">
+                    <option value="SAML 2.0">SAML 2.0 (Default)</option>
+                    <option value="SAML 1.1">SAML 1.1 (Required for SharePoint)</option>
+                </select>
+                <p class="hint">SharePoint 2010/2013/2016/2019 requires SAML 1.1 token format</p>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="jwtSupport">
+                    <label for="jwtSupport">Enable JWT Support</label>
+                </div>
+                <p class="hint">Issue JWT tokens instead of SAML tokens</p>
+            </div>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="x5tSupport">
+                    <label for="x5tSupport">Include X5T Thumbprint</label>
+                </div>
+                <p class="hint">Include X.509 certificate thumbprint in tokens</p>
+            </div>
+
+            <hr class="divider">
+            <div class="section-title">Security Settings</div>
+
+            <div class="form-group">
+                <div class="checkbox-group">
+                    <input type="checkbox" id="encryptAssertions">
+                    <label for="encryptAssertions">Encrypt Assertions</label>
+                </div>
+                <p class="hint">Encrypt SAML assertions using the client's public key</p>
+            </div>
+
+            <div class="button-row">
+                <button id="saveBtn" onclick="saveSettings()">Save Settings</button>
+            </div>
+            <div id="saveStatus"></div>
+        </div>
+    </div>
+
+    <!-- No clients message -->
+    <div id="no-clients" class="card hidden">
+        <p>No WS-Federation clients found in this realm.</p>
+        <p class="hint">Create a WS-Fed client in the Keycloak Admin Console first.</p>
+    </div>
+
+    <!-- Error message -->
+    <div id="error-message" class="card hidden">
+        <p class="status error" id="errorText"></p>
+    </div>
+
+    <script>
+        // Extract realm from current URL
+        // URL format: /realms/{realm}/protocol/wsfed/admin
+        const pathParts = window.location.pathname.split('/');
+        const realmIndex = pathParts.indexOf('realms');
+        const realm = realmIndex >= 0 ? pathParts[realmIndex + 1] : null;
+
+        // Base URL for API calls (relative to current path)
+        const apiBase = window.location.pathname.replace(/\/+$/, '');
+
+        let currentClient = null;
+
+        // Initialize on page load
+        async function init() {
+            if (!realm) {
+                showError('Could not determine realm from URL');
+                return;
+            }
+
+            document.getElementById('realmBadge').textContent = `Realm: ${realm}`;
+
+            // Load metadata and clients in parallel
+            await Promise.all([loadMetadata(), loadClients()]);
+        }
+
+        async function loadMetadata() {
+            try {
+                const response = await fetch(`${apiBase}/metadata`);
+
+                if (!response.ok) {
+                    console.error('Failed to load metadata:', response.statusText);
+                    return;
+                }
+
+                const metadata = await response.json();
+
+                // Populate setup information
+                document.getElementById('metadataUrl').href = metadata.metadataUrl;
+                document.getElementById('metadataUrl').textContent = metadata.metadataUrl;
+                document.getElementById('stsEndpoint').textContent = metadata.stsEndpoint;
+                document.getElementById('entityId').textContent = metadata.entityId;
+                document.getElementById('x509Certificate').value = metadata.x509Certificate;
+
+                // Show setup info section
+                document.getElementById('setup-info').classList.remove('hidden');
+
+            } catch (error) {
+                console.error('Error loading metadata:', error);
+            }
+        }
+
+        function copyCertificate() {
+            const textarea = document.getElementById('x509Certificate');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999); // For mobile
+
+            try {
+                navigator.clipboard.writeText(textarea.value);
+                const successEl = document.getElementById('copySuccess');
+                successEl.classList.add('show');
+                setTimeout(() => successEl.classList.remove('show'), 2000);
+            } catch (err) {
+                // Fallback for older browsers
+                document.execCommand('copy');
+                const successEl = document.getElementById('copySuccess');
+                successEl.classList.add('show');
+                setTimeout(() => successEl.classList.remove('show'), 2000);
+            }
+        }
+
+        function downloadCertificate() {
+            const cert = document.getElementById('x509Certificate').value;
+            if (!cert) return;
+
+            // Create a proper .cer file content (PEM format)
+            const pemContent = `-----BEGIN CERTIFICATE-----\n${cert}\n-----END CERTIFICATE-----`;
+
+            const blob = new Blob([pemContent], { type: 'application/x-x509-ca-cert' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'certif.cer';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        async function loadClients() {
+            try {
+                const response = await fetch(`${apiBase}/clients`);
+
+                if (!response.ok) {
+                    throw new Error('Failed to load clients: ' + response.statusText);
+                }
+
+                const clients = await response.json();
+
+                if (clients.length === 0) {
+                    document.getElementById('loading').classList.add('hidden');
+                    document.getElementById('no-clients').classList.remove('hidden');
+                    return;
+                }
+
+                // Populate dropdown
+                const select = document.getElementById('clientSelect');
+                select.innerHTML = '<option value="">Select a client...</option>';
+                clients.forEach(c => {
+                    const option = document.createElement('option');
+                    option.value = c.id;
+                    option.textContent = c.clientId + (c.name ? ` (${c.name})` : '');
+                    select.appendChild(option);
+                });
+
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('main-content').classList.remove('hidden');
+
+            } catch (error) {
+                showError('Error loading clients: ' + error.message);
+            }
+        }
+
+        async function loadClientSettings() {
+            const clientId = document.getElementById('clientSelect').value;
+            clearStatus('saveStatus');
+
+            if (!clientId) {
+                document.getElementById('client-settings').classList.add('hidden');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${apiBase}/clients/${clientId}/settings`);
+
+                if (!response.ok) {
+                    throw new Error('Failed to load client settings');
+                }
+
+                currentClient = await response.json();
+
+                // Update client info display
+                document.getElementById('clientInfo').innerHTML = `
+                    <p><strong>Client ID:</strong> ${currentClient.clientId}</p>
+                    <p><strong>Name:</strong> ${currentClient.name || '(not set)'}</p>
+                `;
+
+                // Populate form fields
+                document.getElementById('samlTokenFormat').value =
+                    currentClient['wsfed.saml_assertion_token_format'] || 'SAML 2.0';
+
+                document.getElementById('jwtSupport').checked =
+                    currentClient['wsfed.jwt'] === 'true';
+
+                document.getElementById('x5tSupport').checked =
+                    currentClient['wsfed.x5t'] === 'true';
+
+                document.getElementById('encryptAssertions').checked =
+                    currentClient['saml.encrypt'] === 'true';
+
+                // Show settings
+                document.getElementById('client-settings').classList.remove('hidden');
+
+            } catch (error) {
+                showStatus('saveStatus', 'Error loading client: ' + error.message, 'error');
+            }
+        }
+
+        async function saveSettings() {
+            if (!currentClient) return;
+
+            clearStatus('saveStatus');
+            setLoading('saveBtn', true, 'Saving...');
+
+            try {
+                const settings = {
+                    'wsfed.saml_assertion_token_format': document.getElementById('samlTokenFormat').value,
+                    'wsfed.jwt': document.getElementById('jwtSupport').checked ? 'true' : 'false',
+                    'wsfed.x5t': document.getElementById('x5tSupport').checked ? 'true' : 'false',
+                    'saml.encrypt': document.getElementById('encryptAssertions').checked ? 'true' : 'false'
+                };
+
+                const response = await fetch(`${apiBase}/clients/${currentClient.id}/settings`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(settings)
+                });
+
+                if (!response.ok) {
+                    const error = await response.json();
+                    throw new Error(error.error || 'Failed to save settings');
+                }
+
+                showStatus('saveStatus', 'Settings saved successfully!', 'success');
+
+            } catch (error) {
+                showStatus('saveStatus', 'Error saving settings: ' + error.message, 'error');
+            } finally {
+                setLoading('saveBtn', false, 'Save Settings');
+            }
+        }
+
+        function showError(message) {
+            document.getElementById('loading').classList.add('hidden');
+            document.getElementById('errorText').textContent = message;
+            document.getElementById('error-message').classList.remove('hidden');
+        }
+
+        function showStatus(elementId, message, type) {
+            const el = document.getElementById(elementId);
+            el.className = 'status ' + type;
+            el.textContent = message;
+        }
+
+        function clearStatus(elementId) {
+            const el = document.getElementById(elementId);
+            el.textContent = '';
+            el.className = '';
+        }
+
+        function setLoading(buttonId, loading, text) {
+            const btn = document.getElementById(buttonId);
+            btn.disabled = loading;
+            if (loading) {
+                btn.innerHTML = '<span class="loading"></span>' + text;
+            } else {
+                btn.textContent = text;
+            }
+        }
+
+        // Initialize on page load
+        init();
+    </script>
+</body>
+</html>
