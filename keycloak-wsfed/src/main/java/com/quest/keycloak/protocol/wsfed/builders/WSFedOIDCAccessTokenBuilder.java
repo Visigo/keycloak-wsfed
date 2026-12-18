@@ -106,7 +106,8 @@ public class WSFedOIDCAccessTokenBuilder {
     public String build() throws NoSuchAlgorithmException, CertificateEncodingException {
         TokenManager tokenManager = new TokenManager();
         UserModel user = session.users().getUserById(realm, userSession.getUser().getId());
-        AccessToken accessToken = tokenManager.createClientAccessToken(session, realm, client, user, userSession, DefaultClientSessionContext.fromClientSessionScopeParameter(clientSession, session));
+        DefaultClientSessionContext clientSessionCtx = DefaultClientSessionContext.fromClientSessionScopeParameter(clientSession, session);
+        AccessToken accessToken = tokenManager.createClientAccessToken(session, realm, client, user, userSession, clientSessionCtx, clientSessionCtx.isOfflineTokenRequested());
         accessToken = transformAccessToken(session, accessToken, userSession, clientSession);
         return encodeToken(realm, accessToken);
     }

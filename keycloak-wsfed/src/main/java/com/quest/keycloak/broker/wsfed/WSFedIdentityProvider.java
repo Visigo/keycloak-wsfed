@@ -94,6 +94,11 @@ public class WSFedIdentityProvider extends AbstractIdentityProvider<WSFedIdentit
     }
 
     @Override
+    public Response retrieveToken(KeycloakSession session, FederatedIdentityModel identity, UserSessionModel userSession, UserModel user) {
+        return retrieveToken(session, identity);
+    }
+
+    @Override
     public Response keycloakInitiatedBrowserLogout(KeycloakSession session, UserSessionModel userSession, UriInfo uriInfo, RealmModel realm) {
         String singleLogoutServiceUrl = getConfig().getSingleLogoutServiceUrl();
         if (singleLogoutServiceUrl == null || singleLogoutServiceUrl.trim().isEmpty()) {

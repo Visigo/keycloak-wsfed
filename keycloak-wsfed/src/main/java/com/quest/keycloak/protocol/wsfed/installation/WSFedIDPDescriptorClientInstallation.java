@@ -70,7 +70,7 @@ public class WSFedIDPDescriptorClientInstallation implements ClientInstallationP
     }
 
     @Override
-    public Response generateInstallation(KeycloakSession session, RealmModel realm, ClientModel client, URI serverBaseUri) {
+    public Response generateInstallation(KeycloakSession session, RealmModel realm, ClientModel client, URI serverBaseUri, boolean includeSecrets) {
         String descriptor = null;
         try {
             descriptor = getIDPDescriptorForClient(session, realm, serverBaseUri);

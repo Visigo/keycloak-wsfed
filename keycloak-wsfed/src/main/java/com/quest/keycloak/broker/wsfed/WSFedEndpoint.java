@@ -25,6 +25,7 @@ import org.jboss.logging.Logger;
 import org.keycloak.broker.provider.BrokeredIdentityContext;
 import org.keycloak.broker.provider.IdentityBrokerException;
 import org.keycloak.broker.provider.IdentityProvider;
+import org.keycloak.broker.provider.UserAuthenticationIdentityProvider;
 import org.keycloak.common.ClientConnection;
 import org.keycloak.events.Errors;
 import org.keycloak.events.EventBuilder;
@@ -82,7 +83,7 @@ public class WSFedEndpoint {
     protected RealmModel realm;
     protected EventBuilder event;
     protected WSFedIdentityProviderConfig config;
-    protected IdentityProvider.AuthenticationCallback callback;
+    protected UserAuthenticationIdentityProvider.AuthenticationCallback callback;
     protected WSFedIdentityProvider provider;
     protected AuthenticationManager authMgr = new AuthenticationManager();
 
@@ -99,7 +100,7 @@ public class WSFedEndpoint {
     private HttpHeaders headers;
 
     public WSFedEndpoint(RealmModel realm, WSFedIdentityProvider provider, WSFedIdentityProviderConfig config,
-                         IdentityProvider.AuthenticationCallback callback) {
+                         UserAuthenticationIdentityProvider.AuthenticationCallback callback) {
         this.realm = realm;
         this.config = config;
         this.callback = callback;
